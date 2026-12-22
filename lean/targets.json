@@ -9,5 +9,36 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-202820-2831-AcyclicEdgeColouringConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e2c01509f4656ec70fdfcc483101da15d2d28ad5241cd34adc9691613f0fb4eb",
+      "source": {
+        "revision": "04561ec662f7d804c7950b64f07596a147ff16a1",
+        "path": "README.md",
+        "sha256": "84dc8269ceb5d51e86b006a56373f61e13539ee99b1f49c0798c94c9c6595398",
+        "authors": [
+          "Jozef Fiamčík",
+          "Noga Alon",
+          "Benny Sudakov",
+          "Ayal Zaks"
+        ],
+        "locator": "Open Problem Garden 145, Conjecture",
+        "prior_credit": "Fiamčík posed the higher degree cases in 1978. The journal indexes him as Iosif Fiamčík and the Garden credits Jozef Fiamcik. Alon, Sudakov and Zaks independently posed the general conjecture. The formulation follows the statement contributed by @shc261392 to Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph of maximum degree $\\Delta$. Can its edges always be coloured with at most $\\Delta+2$ colours so that distinct edges meeting at a vertex receive different colours and every cycle uses at least three distinct colours?",
+          "title": "The acyclic edge colouring conjecture",
+          "value": "The question asks whether two colours beyond the maximum degree suffice to prevent every two-coloured cycle while keeping incident edges distinct in colour."
+        },
+        "zh": {
+          "statement": "设 $G$ 是最大度为 $\\Delta$ 的有限简单无向图。能否总用至多 $\\Delta+2$ 种颜色给它的边着色，使有公共端点的不同边异色，并且每个圈的边至少出现三种不同颜色？",
+          "title": "无圈边着色猜想",
+          "value": "这个问题问，在最大度的基础上多给两种颜色，能否既让相邻边异色，又排除所有双色圈。"
+        }
+      }
+    }
+  }
 }
