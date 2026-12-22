@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For an empty vertex type maxDegree is zero. For a nonempty edgeless graph every edge condition is vacuous and the two-color codomain is nonempty.",
+      "clause": "graph",
+      "conclusion": "For each particular G a coloring is sought; it is allowed to depend on the graph and its own maximum degree.",
+      "definitions": "SimpleGraph is symmetric and loopless, and G.maxDegree in Finite.lean is the maximum of vertex degrees with zero as the default.",
+      "dependencies": "The checked Mathlib Finite and Paths modules provide maxDegree and the walk model; no theorem asserting the conjectural coloring exists is an additional premise.",
+      "hypotheses": "Fintype is the finite-graph premise; decidability is a technical instance available classically, and adds no restriction on finite simple graphs.",
+      "nonvacuity": "The domain includes actual graphs with adjacent edges and cycles, e.g. a triangle of degree two, so the demand is not merely a property of empty graphs.",
+      "quantifiers": "V ranges over a universe of all finite vertex types, with G arbitrary and its adjacency relation decidable; no fixed order or connectedness is imposed.",
+      "scope_and_credit": "This is the finite simple-graph interpretation made explicit in the Garden conjecture and ASZ Introduction, matching the credited Open Math Agents statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The palette is always nonempty because Delta+2 is at least two. Edgeless graphs admit a constant function; a triangle admits three distinct edge colors.",
+      "clause": "palette",
+      "conclusion": "Existence of the function together with acyclicEdgeColouring says at most Delta+2 colors suffice simultaneously for all incidences and all simple cycles.",
+      "definitions": "Fin (G.maxDegree+2) is a palette with exactly that many labels; Sym2 V identifies unordered pairs, so colors agree when an edge is traversed backwards.",
+      "dependencies": "Fin, Sym2 and acyclicEdgeColouring give a total finite representation; neither a coloring already satisfying the conclusion nor an existence axiom is supplied.",
+      "hypotheses": "No surjectivity onto the palette is required. Values of f on nonedges and loops are irrelevant because both tests use actual graph edges.",
+      "nonvacuity": "For a cycle of length four, alternating two colors passes the incident-edge test but fails the three-color cycle condition; this shows the conclusion does constrain valid colorings.",
+      "quantifiers": "The existential f is inside the quantification over G, so one coloring per graph is allowed and no single universal assignment is required.",
+      "scope_and_credit": "The palette clause directly realizes the Garden conjecture's Delta+2 and matches ASZ Conjecture 1, with the same original Fiamcik and independent ASZ attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A matching of maximum degree one has no two distinct adjacent edges, so every one-color matching is proper; this is also the low-degree case used for the O(Delta) bound.",
+      "clause": "proper",
+      "conclusion": "The conclusion f s(u,v) ≠ f s(u,w) enforces every pair of distinct incident edges to have different colors.",
+      "definitions": "G.Adj u v and G.Adj u w identify actual edges; Sym2 gives an unordered-edge label, and v≠w ensures the edges are distinct.",
+      "dependencies": "SimpleGraph symmetry makes the choice of common endpoint valid for every incident pair, and no extra graph orientation or directed-edge condition is introduced.",
+      "hypotheses": "The adjacency hypotheses exclude nonedges and loops, while the inequality excludes comparing an edge with itself. There is no coloring-dependent premise besides the tested implication.",
+      "nonvacuity": "A two-edge path with both edges given the same color violates the displayed implication at its middle vertex; unequal colors satisfy it.",
+      "quantifiers": "All triples u,v,w of vertices are quantified; whenever both edges are incident to u and their other endpoints differ, their two colors must differ.",
+      "scope_and_credit": "The condition is the exact proper edge-coloring requirement in the Garden conjecture; see ASZ p.1 Introduction and EP Introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forests have no IsCycle witness and hence satisfy this part vacuously while the separate properness condition still holds. A simple triangle is a valid IsCycle.",
+      "clause": "cycles",
+      "conclusion": "Every genuine simple cycle is subject to the palette-cardinality requirement, including cycles in disconnected components; arbitrary non-cycles are not constrained.",
+      "definitions": "Mathlib Paths.lean 69-82 defines IsTrail by nodup edges, IsCircuit by nonnil closed trail, and IsCycle by nodup tail support in addition.",
+      "dependencies": "G.Walk uses actual graph adjacencies and p.edges lists its unordered edges; there is no externally assumed cycle enumeration or witness of the desired coloring.",
+      "hypotheses": "The IsCycle premise excludes empty walks, repeated-edge circuits and non-simple repetitions. It matches the finite simple-cycle scope rather than all closed walks.",
+      "nonvacuity": "A square has a genuine simple four-cycle and can be properly colored alternately, so the cycle quantification rules out an actual coloring pattern.",
+      "quantifiers": "Every starting vertex and every closed graph walk at that vertex are quantified; the predicate IsCycle selects all simple cycles, in either traversal direction.",
+      "scope_and_credit": "Garden's phrase every cycle and the ASZ finite simple graph convention are realized precisely by this Mathlib definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a square with alternating colors a,b the card is two and the predicate fails. A triangle with three different colors has card three, so equality is included.",
+      "clause": "distinct",
+      "conclusion": "The bound 3 ≤ card means at least three distinct colors, equivalently no two-color cycle for a proper coloring, including cycles which use more than three.",
+      "definitions": "p.edges.map f lists each edge color along the walk and toFinset removes repetitions; card therefore counts the number of distinct colors exactly.",
+      "dependencies": "List.map and Finset.card are the only extra constructions; no fixed edge order or multiplicity choice can affect the set of colors.",
+      "hypotheses": "Proper coloring is independently conjoined. Since every simple cycle has at least three edges, it cannot be monochromatic under properness.",
+      "nonvacuity": "Alternating two colors on four edges violates this condition while satisfying properness, confirming that the second conjunct adds the intended mathematical restriction.",
+      "quantifiers": "The finite set of edge colors is formed for each cycle under the preceding universal quantifiers, and the lower bound three applies to that set.",
+      "scope_and_credit": "The conclusion reproduces the Garden wording and the equivalent no-two-colored-cycle definition in ASZ p.1 and EP p.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "843e41d6bbe31ae56f17c331c9ec9575d2f7214a78e2e05093682e4ccfbd138c",
+  "repository": "lean4human/L4H-20261222-202820-2831-AcyclicEdgeColouringConjecture",
+  "reviewer_operation": "site-review-vq3uQ_1P7xZphOR7QrsrCQz2y5g6oPAG6yEibw3DNtg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently verified source clauses jointly cover the finite simple graph domain, all graph quantifiers, properness on distinct incident edges, the cardinality of distinct colors on every simple cycle, and the Delta+2 existential palette. There is no additional graph assumption or hypothesis that presupposes the conjecture; the frozen closed proposition expresses the entire Garden conjecture.",
+  "source_digest": "84dc8269ceb5d51e86b006a56373f61e13539ee99b1f49c0798c94c9c6595398",
+  "target_id": "proposition"
+}
