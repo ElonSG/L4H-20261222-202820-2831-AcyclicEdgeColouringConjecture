@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e2c01509f4656ec70fdfcc483101da15d2d28ad5241cd34adc9691613f0fb4eb",
-      "source": {
-        "revision": "04561ec662f7d804c7950b64f07596a147ff16a1",
-        "path": "README.md",
-        "sha256": "84dc8269ceb5d51e86b006a56373f61e13539ee99b1f49c0798c94c9c6595398",
-        "authors": [
-          "Jozef Fiamčík",
-          "Noga Alon",
-          "Benny Sudakov",
-          "Ayal Zaks"
-        ],
-        "locator": "Open Problem Garden 145, Conjecture",
-        "prior_credit": "Fiamčík posed the higher degree cases in 1978. The journal indexes him as Iosif Fiamčík and the Garden credits Jozef Fiamcik. Alon, Sudakov and Zaks independently posed the general conjecture. The formulation follows the statement contributed by @shc261392 to Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple undirected graph of maximum degree $\\Delta$. Can its edges always be coloured with at most $\\Delta+2$ colours so that distinct edges meeting at a vertex receive different colours and every cycle uses at least three distinct colours?",
@@ -38,7 +23,46 @@
           "title": "无圈边着色猜想",
           "value": "这个问题问，在最大度的基础上多给两种颜色，能否既让相邻边异色，又排除所有双色圈。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty graphs, isolated vertices and disconnected graphs are allowed. With maximum degree zero or one there are no cycles. The palette need not be exhausted.",
+        "correspondence": {
+          "conclusion": "One colouring simultaneously meets both requirements for every vertex and every cycle.",
+          "correspondence": "Sym2 identifies the two orders of a pair. An assignment on edges extends to all other pairs by choosing any palette colour. Adjacency excludes loops. A closed walk satisfying IsCycle lists each edge of that cycle once. Mapping its edge list through the colouring and taking a finite set counts distinct colours.",
+          "definitions": "The predicate acyclicEdgeColouring uses an arbitrary finite palette. It tests distinct edges at a shared endpoint and counts the distinct colours on each simple cycle.",
+          "hypotheses": "The maximum degree is zero for the empty graph. A cycle is simple, with only its initial and final vertex repeated. The graph need not be connected, and colours may go unused.",
+          "reviewer": "site-review-vq3uQ_1P7xZphOR7QrsrCQz2y5g6oPAG6yEibw3DNtg",
+          "scope": "The palette depends only on maximum degree. No hypothesis on girth, sparsity or the presence of bridges is imposed.",
+          "source_statement": "Let $G$ be a finite simple undirected graph of maximum degree $\\Delta$. Can its edges always be coloured with at most $\\Delta+2$ colours so that distinct edges meeting at a vertex receive different colours and every cycle uses at least three distinct colours?"
+        },
+        "dependencies": "Mathlib simple graphs, maximum degree, unordered pairs, walks, cycles, lists and finite sets.",
+        "domains": "Finite simple undirected graphs with decidable adjacency. Colours are assigned to unordered pairs and only values on edges are tested.",
+        "evidence": {
+          "audit_sha256": "81a828f8323d522fb59281dde82dd193ad191c29afb915579e238212722542be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "843e41d6bbe31ae56f17c331c9ec9575d2f7214a78e2e05093682e4ccfbd138c"
+        },
+        "nonvacuity": "On a four-cycle an alternating two-colouring satisfies properness but fails the cycle test. Giving each of its four edges a distinct colour meets both conditions within the allowed palette.",
+        "preparer": "site-publication-04561ec662f7d804c7950b64f07596a147ff16a1",
+        "reviewer": "site-review-vq3uQ_1P7xZphOR7QrsrCQz2y5g6oPAG6yEibw3DNtg",
+        "source_sha256": "84dc8269ceb5d51e86b006a56373f61e13539ee99b1f49c0798c94c9c6595398",
+        "target_digest": "e2c01509f4656ec70fdfcc483101da15d2d28ad5241cd34adc9691613f0fb4eb"
+      },
+      "source": {
+        "authors": [
+          "Jozef Fiamčík",
+          "Noga Alon",
+          "Benny Sudakov",
+          "Ayal Zaks"
+        ],
+        "locator": "Open Problem Garden 145, Conjecture",
+        "path": "README.md",
+        "prior_credit": "Fiamčík posed the higher degree cases in 1978. The journal indexes him as Iosif Fiamčík and the Garden credits Jozef Fiamcik. Alon, Sudakov and Zaks independently posed the general conjecture. The formulation follows the statement contributed by @shc261392 to Open Math Agents.",
+        "revision": "04561ec662f7d804c7950b64f07596a147ff16a1",
+        "sha256": "84dc8269ceb5d51e86b006a56373f61e13539ee99b1f49c0798c94c9c6595398"
+      },
+      "state": "ready",
+      "target_digest": "e2c01509f4656ec70fdfcc483101da15d2d28ad5241cd34adc9691613f0fb4eb"
     }
   }
 }
